@@ -77,4 +77,20 @@ class ManoMano implements ManoManoInterface
     {
         return $this->offersService->updateOffers($offerId, $params, $header);
     }
+
+    
+    public function getInvoiceRequests(array $params, array $header = [])
+    {
+        return $this->invoicesService->getInvoiceRequests($params, $header);
+    }
+
+    public function createOrderDocument(string $orderReference, array $params, array $header = [])
+    {
+        return $this->invoicesService->createOrderDocument($orderReference, $params, $header);
+    }
+
+    public function createOrderDocuments(array $params, array $header = [])
+    {
+        return $this->invoicesService->createOrderDocuments($params, $header);
+    }
 }

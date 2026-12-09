@@ -23,4 +23,10 @@ interface ManoManoInterface
     public function createOrUpdateOffers(array $params, array $header = []);
 
     public function updateOffers(string $offerId, array $params, array $header = []);
+    
+    public function getInvoiceRequests(array $params, array $header = []);
+
+    public function createOrderDocument(string $orderReference, array $params, array $header = []);
+
+    public function createOrderDocuments(array $params, array $header = []);
 }
