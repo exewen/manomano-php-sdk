@@ -19,6 +19,8 @@ use Exewen\ManoMano\Contract\ManoManoInterface;
  * @method static array getOffer(string $offerId, array $params = [], array $header = [])
  * @method static array updateOffer(string $offerId, array $params, array $header = [])
  * @method static array batchUpdateOffers(array $params, array $header = [])
+ * @method static array createOrderDocument(string $orderReference, array $params, array $header = [])
+ * @method static array createOrderDocuments(array $params, array $header = [])
  */
 class ManoManoFacade extends Facade
 {
