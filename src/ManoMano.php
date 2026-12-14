@@ -8,6 +8,7 @@ use Exewen\ManoMano\Contract\ManoManoInterface;
 use Exewen\ManoMano\Services\OrdersService;
 use Exewen\ManoMano\Services\ShippingsService;
 use Exewen\ManoMano\Services\OffersService;
+use Exewen\ManoMano\Services\InvoicesService;
 use Exewen\Config\Contract\ConfigInterface;
 
 class ManoMano implements ManoManoInterface
@@ -16,18 +17,21 @@ class ManoMano implements ManoManoInterface
     private $ordersService;
     private $shippingsService;
     private $offersService;
+    private $invoicesService;
 
     public function __construct(
         ConfigInterface  $config,
         OrdersService    $ordersService,
         ShippingsService $shippingsService,
-        OffersService    $offersService
+        OffersService    $offersService,
+        InvoicesService  $invoicesService
     )
     {
         $this->config         = $config;
         $this->ordersService  = $ordersService;
         $this->shippingsService  = $shippingsService;
         $this->offersService  = $offersService;
+        $this->invoicesService  = $invoicesService;
     }
 
     public function setApiKey(string $apiKey, string $channel = 'manomano_api')
@@ -78,7 +82,6 @@ class ManoMano implements ManoManoInterface
         return $this->offersService->updateOffers($offerId, $params, $header);
     }
 
-    
     public function getInvoiceRequests(array $params, array $header = [])
     {
         return $this->invoicesService->getInvoiceRequests($params, $header);
